@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#151515"/>
+  <path d="M22 46V18h12.5c6.4 0 10.5 3.6 10.5 9.2S40.9 36.4 34.5 36.4H28V46h-6Z" fill="#50E77F"/>
+  <path d="M28 23.2h5.8c3 0 4.9 1.6 4.9 4s-1.9 4-4.9 4H28v-8Z" fill="#151515"/>
+  <text x="78" y="42" fill="#F5F5F7" font-family="Arial Black,Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="0.5">Parnie</text>
+  <text x="196" y="42" fill="#50E77F" font-family="Arial Black,Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="0.5">Store</text>
+</svg>

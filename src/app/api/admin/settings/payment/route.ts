@@ -1,0 +1,9 @@
+﻿import { NextResponse } from 'next/server';
+import { z } from 'zod';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { createSupabaseServiceClient } from '@/lib/supabase/admin';
+export const dynamic = 'force-dynamic';
+const schema = z.object({ network: z.string().max(80).default('TRON (TRC20)'), asset: z.string().max(20).default('USDT'), wallet_address: z.string().max(200).default(''), payment_link: z.string().max(500).default(''), instructions: z.string().max(1000).default('') });
+async function adminDb(){ const auth=await createSupabaseServerClient(); const {data:{user}}=await auth.auth.getUser(); if(!user||user.app_metadata?.role!=='admin') return null; return createSupabaseServiceClient(); }
+export async function GET(){ try{ const db=await adminDb(); if(!db) return NextResponse.json({error:'Unauthorized'},{status:401}); const {data} = await db.from('payment_settings').select('network,asset,wallet_address,payment_link,instructions').eq('id',true).maybeSingle(); return NextResponse.json({settings:data||{network:'TRON (TRC20)',asset:'USDT',wallet_address:'',payment_link:'',instructions:''}});}catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Failed'},{status:500});}}
+export async function PUT(request: Request){ try{ const db=await adminDb(); if(!db) return NextResponse.json({error:'Unauthorized'},{status:401}); const body=schema.safeParse(await request.json()); if(!body.success) return NextResponse.json({error:'Invalid settings'},{status:400}); const {data,error}=await db.from('payment_settings').upsert({id:true,...body.data,updated_at:new Date().toISOString()}).select('network,asset,wallet_address,payment_link,instructions').single(); if(error) throw error; return NextResponse.json({settings:data}); }catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Failed'},{status:500});}}
